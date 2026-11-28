@@ -1,0 +1,14 @@
+<h2>My Attendance</h2>
+<table border="1" cellpadding="10">
+<tr><th>Date</th><th>Check-In</th><th>Check-Out</th><th>Status</th><th>Hours</th></tr>
+{% for a in atts %}
+<tr>
+  <td>{{ a.date }}</td>
+  <td>{{ a.check_in }}</td>
+  <td>{{ a.check_out }}</td>
+  <td>{{ a.status }}</td>
+  <td>{{ a.total_hours }}</td>
+</tr>
+{% endfor %}
+</table>
+<a href="{% url 'dashboard' %}">Back</a>

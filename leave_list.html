@@ -1,0 +1,22 @@
+<h2>Leave Requests</h2>
+<table border="1" cellpadding="10">
+<tr><th>Employee</th><th>Type</th><th>Dates</th><th>Reason</th><th>Status</th><th>Action</th></tr>
+{% for l in leaves %}
+<tr>
+  <td>{{ l.employee.user.username }}</td>
+  <td>{{ l.leave_type.name }}</td>
+  <td>{{ l.start_date }} to {{ l.end_date }} ({{ l.total_days }} days)</td>
+  <td>{{ l.reason }}</td>
+  <td>{{ l.status }}</td>
+  <td>
+    {% if user.role == 'HR' or user.role == 'ADMIN' %}
+      {% if l.status == 'PENDING' %}
+        <a href="{% url 'approve_leave' l.id 'approve' %}">Approve</a> |
+        <a href="{% url 'approve_leave' l.id 'reject' %}">Reject</a>
+      {% endif %}
+    {% endif %}
+  </td>
+</tr>
+{% endfor %}
+</table>
+<a href="{% url 'dashboard' %}">Back</a>

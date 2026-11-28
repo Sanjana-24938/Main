@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><title>Smart HR</title>
+<style>
+body{font-family:Arial; margin:30px; background:#f5f5f5}
+.card{background:white; padding:20px; border-radius:10px; margin:10px 0}
+.btn{padding:10px 15px; background:#4CAF50; color:white; text-decoration:none; border-radius:5px; display:inline-block; margin:5px}
+.btn-red{background:#f44336}
+.btn-blue{background:#2196F3}
+</style>
+</head>
+<body>
+<h1>Welcome {{ user.username }} ({{ user.role }})</h1>
+<div class="card">
+  <h2>Total Employees: {{ total_emp }}</h2>
+  <p>Today Present: {{ present_today }} | My Attendance: {{ my_attendance_count }}</p>
+</div>
+
+<div class="card">
+  <h3>Attendance</h3>
+  <a class="btn" href="{% url 'check_in' %}">✅ Check-In</a>
+  <a class="btn btn-red" href="{% url 'check_out' %}">⏰ Check-Out</a>
+  <a class="btn btn-blue" href="{% url 'attendance_list' %}">View My Attendance</a>
+</div>
+
+<div class="card">
+  <h3>Leave</h3>
+  <a class="btn" href="{% url 'apply_leave' %}">📝 Apply Leave</a>
+  <a class="btn btn-blue" href="{% url 'leave_list' %}">View Leaves</a>
+</div>
+
+<div class="card">
+  <a href="/admin/">Admin Panel</a> | <a href="{% url 'logout' %}">Logout</a>
+</div>
+</body>
+</html>

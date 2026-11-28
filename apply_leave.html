@@ -1,0 +1,13 @@
+<h2>Apply Leave</h2>
+<form method="post">
+  {% csrf_token %}
+  Leave Type:
+  <select name="leave_type">
+    {% for t in types %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}
+  </select><br><br>
+  Start Date: <input type="date" name="start_date" required><br><br>
+  End Date: <input type="date" name="end_date" required><br><br>
+  Reason: <textarea name="reason" required></textarea><br><br>
+  <button type="submit">Submit Leave</button>
+</form>
+<a href="{% url 'dashboard' %}">Back</a>
